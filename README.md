@@ -8,6 +8,10 @@ Simulate how Netflix predicts user preferences and reduces churn using Big Data 
 
 - PySpark
 - Spark MLlib
+- Apache Hadoop
+- HDFS (storage layer)
+- YARN (cluster resource manager)
+- Hive support (optional Spark integration)
 - Machine Learning (ALS, Logistic Regression)
 
 ## Dataset
