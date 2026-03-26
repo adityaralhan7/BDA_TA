@@ -110,6 +110,56 @@ python src/main.py --base-dir . --num-users 1000000 --num-movies 10000 --num-int
 python src/main.py --base-dir . --num-users 10000 --num-movies 1000 --num-interactions 100000
 ```
 
+## Hadoop Integration
+
+The project can run with Hadoop storage and resource management.
+
+### A) Use HDFS as storage backend
+
+Run with a distributed storage root URI:
+
+```bash
+python src/main.py \
+  --spark-master local[*] \
+  --storage-root hdfs://namenode:8020/netflix-bigdata-churn-analysis \
+  --num-users 1000000 --num-movies 10000 --num-interactions 10000000
+```
+
+This writes datasets to HDFS paths:
+
+- `hdfs://namenode:8020/netflix-bigdata-churn-analysis/data/raw`
+- `hdfs://namenode:8020/netflix-bigdata-churn-analysis/data/processed`
+- `hdfs://namenode:8020/netflix-bigdata-churn-analysis/results/recommendations`
+- `hdfs://namenode:8020/netflix-bigdata-churn-analysis/results/churn`
+
+### B) Run Spark on YARN
+
+Use `spark-submit` with Hadoop cluster resource management:
+
+```bash
+spark-submit \
+  --master yarn \
+  --deploy-mode cluster \
+  src/main.py \
+  --spark-master yarn \
+  --storage-root hdfs://namenode:8020/netflix-bigdata-churn-analysis \
+  --num-users 1000000 --num-movies 10000 --num-interactions 10000000
+```
+
+### C) Optional Hive support
+
+Enable Hive metastore integration in SparkSession:
+
+```bash
+python src/main.py --enable-hive --base-dir . --num-users 10000 --num-movies 1000 --num-interactions 100000
+```
+
+### New CLI options
+
+- `--storage-root`: root URI for distributed/local storage, e.g. `hdfs://...`.
+- `--spark-master`: Spark master endpoint (`local[*]`, `yarn`, `spark://...`).
+- `--enable-hive`: enable Hive support in Spark.
+
 ## Scalability Notes
 
 - Uses Spark DataFrame transformations and Spark MLlib for distributed computation.
