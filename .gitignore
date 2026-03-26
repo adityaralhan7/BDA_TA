@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+
+# Spark / Hadoop local runtime artifacts
+.hadoop/
+metastore_db/
+spark-warehouse/
+
+# Generated datasets and outputs
+data/raw/*
+data/processed/*
+results/recommendations/*
+results/churn/*
+
+# Keep empty folders in git
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!results/recommendations/.gitkeep
+!results/churn/.gitkeep
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
